@@ -25,6 +25,7 @@ list(APPEND SOURCE_FILES
     src/fixes/demo_record.cpp
     src/fixes/hammer_id.cpp
     src/fixes/input_activator_crash.cpp
+    src/fixes/peer_list.cpp
     src/fixes/rampbug.cpp
     src/fixes/water_jump.cpp
     src/fixes/server_list_players.cpp

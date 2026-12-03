@@ -22,3 +22,4 @@ New fix abstract_entity (on by default): entities whose class cannot be construc
 Unload safety for failed or partial loads (disabled fixes no longer leak hooks, null vtables refused), null-safe hook teardown, NetworkStateChanged slot scan limited to 16 bytes; built against s2sdk cb545fbe.
 workshop_voice removed: Valve fixed voice on workshop maps in the game.
 CS2 build 26879581: built against s2script/s2sdk with the new ISource2Server virtual at slot 14 (GameFrame 19 -> 20), which fixes the map-load crash in KeyValues::Dump; SDKs pinned to commits, PRs build on CI.
+New fix peer_list (on by default): svc_PeerList is dropped in CNetChan::SendNetMessage, so clients accept no Steam P2P voice sessions (port of Nukoooo/BlockPeerList).
