@@ -31,6 +31,7 @@
 #include "fixes/fix.h"
 #include "fixes/hammer_id.h"
 #include "fixes/input_activator_crash.h"
+#include "fixes/peer_list.h"
 #include "fixes/rampbug.h"
 #include "fixes/server_list_players.h"
 #include "fixes/slow_animation.h"
@@ -80,11 +81,13 @@ bool Plugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t maxlen, bool l
     GET_V_IFACE_CURRENT(GetEngineFactory, g_pSchemaSystem, ISchemaSystem, SCHEMASYSTEM_INTERFACE_VERSION);
     GET_V_IFACE_CURRENT(GetEngineFactory, g_pGameResourceServiceServer, IGameResourceService, GAMERESOURCESERVICESERVER_INTERFACE_VERSION);
     GET_V_IFACE_CURRENT(GetEngineFactory, g_pNetworkServerService, INetworkServerService, NETWORKSERVERSERVICE_INTERFACE_VERSION);
+    GET_V_IFACE_CURRENT(GetEngineFactory, g_pNetworkSystem, INetworkSystem, NETWORKSYSTEM_INTERFACE_VERSION);
     GET_V_IFACE_CURRENT(GetFileSystemFactory, g_pFullFileSystem, IFileSystem, FILESYSTEM_INTERFACE_VERSION);
 
     CModule libserver(g_pSource2Server);
     CModule libengine(g_pEngineServer);
-    const FixModules modules{libserver, libengine};
+    CModule libnetworksystem(g_pNetworkSystem);
+    const FixModules modules{libserver, libengine, libnetworksystem};
 
     // Resolved before anything is installed: AddGlobal on a null vtable would crash.
     m_GameEventManagerVTable.m_pVTFs = libserver.GetVirtualTableByName("CGameEventManager").RCast<void**>();
@@ -192,6 +195,7 @@ std::vector<std::unique_ptr<CFix>> Plugin::CreateFixes()
     fixes.push_back(std::make_unique<CRampbugFix>());
     fixes.push_back(std::make_unique<CWaterJumpFix>());
     fixes.push_back(std::make_unique<CVoiceFloodFix>());
+    fixes.push_back(std::make_unique<CPeerListFix>());
     return fixes;
 }
 

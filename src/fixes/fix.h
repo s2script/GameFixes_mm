@@ -39,6 +39,7 @@ struct FixModules
 {
     DynLibUtils::CModule& server;
     DynLibUtils::CModule& engine;
+    DynLibUtils::CModule& networksystem;
 };
 
 class CFix
